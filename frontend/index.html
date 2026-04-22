@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor Textual Ultra Pro Max 7.0</title>
+  <meta name="description" content="Editor de texto minimalista com histórico de digitação, undo/redo, salvar e backup — estilo sketch/Excalidraw." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Caveat+Brush&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── Cabeçalho ── -->
+  <header id="header">
+    <h1 id="app-title">
+      Editor Textual
+      <span class="version">Ultra Pro Max 7.0</span>
+    </h1>
+    <div id="doc-status">
+      <span id="status-dot"></span>
+      <span id="status-text">Salvo</span>
+    </div>
+  </header>
+
+  <!-- ── Área de Edição ── -->
+  <main id="editor-wrap">
+    <textarea
+      id="editor"
+      placeholder="Comece a escrever aqui... ✏️"
+      spellcheck="true"
+      autocomplete="off"
+      aria-label="Área de texto principal"
+    ></textarea>
+    <div id="editor-meta">
+      <span id="word-count">0 palavras</span>
+      <span id="char-count">0 caracteres</span>
+      <span style="margin-left:auto; opacity:0.6; font-size:0.82rem;">
+        Ctrl+Z desfaz · Ctrl+Y refaz · Ctrl+S salva
+      </span>
+    </div>
+  </main>
+
+  <!-- ── Barra Lateral de Botões ── -->
+  <aside id="sidebar">
+
+    <div class="btn-group-label">Edição</div>
+
+    <button class="btn" id="btn-undo" title="Desfazer (Ctrl+Z)" disabled>
+      <span class="icon">↩️</span> Desfazer
+    </button>
+
+    <button class="btn" id="btn-redo" title="Refazer (Ctrl+Y)" disabled>
+      <span class="icon">↪️</span> Refazer
+    </button>
+
+    <div class="btn-group-label">Documento</div>
+
+    <button class="btn success" id="btn-save" title="Salvar (Ctrl+S)">
+      <span class="icon">💾</span> Salvar
+    </button>
+
+    <button class="btn danger" id="btn-backup" title="Reverter ao ponto salvo" disabled>
+      <span class="icon">🔁</span> Backup
+    </button>
+
+    <div class="btn-group-label">Histórico</div>
+
+    <button class="btn accent" id="btn-history" title="Ver histórico de digitação">
+      <span class="icon">📜</span> Histórico
+    </button>
+
+  </aside>
+
+</div>
+
+<!-- ── Toast Container ── -->
+<div id="toast-container" aria-live="polite" aria-label="Notificações"></div>
+
+<!-- ── Modal de Histórico / Replay ── -->
+<div id="history-overlay" role="dialog" aria-modal="true" aria-labelledby="history-title">
+  <div id="history-modal">
+
+    <div id="history-header">
+      <div>
+        <h2 id="history-title">📜 Replay do Histórico</h2>
+        <p class="sub">Reproduz fielmente cada keystroke com o tempo original de digitação</p>
+      </div>
+      <button id="close-history" aria-label="Fechar histórico" title="Fechar">✕</button>
+    </div>
+
+    <div id="history-body">
+
+      <textarea
+        id="replay-area"
+        readonly
+        aria-label="Visualização do replay"
+        placeholder="O replay aparecerá aqui..."
+      ></textarea>
+
+      <div id="replay-progress-wrap">
+        <span id="replay-time">0:00</span>
+        <div id="replay-bar-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div id="replay-bar"></div>
+        </div>
+        <span id="replay-total">0:00</span>
+
+        <div id="speed-wrap">
+          <label for="speed-select" style="font-size:0.88rem;">⚡</label>
+          <select id="speed-select" title="Velocidade de reprodução">
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="5">5×</option>
+            <option value="10">10×</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="history-controls">
+        <button class="btn success" id="btn-replay-play">
+          <span class="icon">▶️</span> Play
+        </button>
+        <button class="btn warning" id="btn-replay-pause" disabled style="border-color:#8b6914;color:#8b6914;">
+          <span class="icon">⏸</span> Pausar
+        </button>
+        <button class="btn danger" id="btn-replay-stop" disabled>
+          <span class="icon">⏹</span> Parar
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
